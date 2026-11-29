@@ -4,10 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(crops): enhance CropSortFilterBar with compact mode and update HomeScreen layout">
+    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports">
+      <change afterPath="$PROJECT_DIR$/src/features/sales/data/SaleRepository.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/features/sales/services/SaleService.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/shared/utils/format.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/dashboard/ui/HomeScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/dashboard/ui/HomeScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/tasks/ui/TasksScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/tasks/ui/TasksScreen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/drizzle/meta/_journal.json" beforeDir="false" afterPath="$PROJECT_DIR$/drizzle/meta/_journal.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/drizzle/migrations.js" beforeDir="false" afterPath="$PROJECT_DIR$/drizzle/migrations.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/database/schema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/database/schema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,61 +41,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0437924645032262" />
-      <entry key="MS500" value="1.7176675902541552" />
-      <entry key="S2" value="2.509291213619478" />
-      <entry key="S5" value="2.7831950762511912" />
-      <entry key="S10" value="2.8878135961934457" />
-      <entry key="S30" value="2.961726669745706" />
-      <entry key="S60" value="2.9807915021179117" />
-      <entry key="M2" value="2.996771867574604" />
-      <entry key="M5" value="3.2453637293565554" />
-      <entry key="M10" value="5.282531753249299" />
-      <entry key="M15" value="9.524436036051881" />
-      <entry key="M30" value="27.077346239620898" />
-      <entry key="H1" value="56.67879136634524" />
-      <entry key="H2" value="106.49653705055275" />
-      <entry key="H4" value="228.35220528821768" />
-      <entry key="D1" value="674.8832142814218" />
-      <entry key="W1" value="841.7490507147754" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0002153146325243" />
+      <entry key="S2" value="1.26364411228676" />
+      <entry key="S5" value="2.128795882297639" />
+      <entry key="S10" value="2.838691846316398" />
+      <entry key="S30" value="3.5502527366911636" />
+      <entry key="S60" value="3.920292983186924" />
+      <entry key="M2" value="5.127995688160875" />
+      <entry key="M5" value="8.407637767282269" />
+      <entry key="M10" value="12.070788145338431" />
+      <entry key="M15" value="16.49147674009912" />
+      <entry key="M30" value="33.62745986281207" />
+      <entry key="H1" value="63.374514480785535" />
+      <entry key="H2" value="113.59285339862188" />
+      <entry key="H4" value="235.2687519446521" />
+      <entry key="D1" value="683.8967947878647" />
+      <entry key="W1" value="852.3953878749871" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.1687138934E-314" />
-      <entry key="S5" value="2.6735190485127333E-126" />
-      <entry key="S10" value="1.6350903428608186E-63" />
-      <entry key="S30" value="1.1855978038862332E-21" />
-      <entry key="S60" value="3.7062407067378364E-11" />
-      <entry key="M2" value="7.5152288296354135E-6" />
-      <entry key="M5" value="0.013642645650366722" />
-      <entry key="M10" value="0.21272922839142697" />
-      <entry key="M15" value="0.5976331522268414" />
-      <entry key="M30" value="1.8686382592613697" />
-      <entry key="H1" value="3.622088568275257" />
-      <entry key="H2" value="9.023350759708809" />
-      <entry key="H4" value="31.208059613914145" />
-      <entry key="D1" value="123.75271693599774" />
-      <entry key="W1" value="159.14187169426467" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.4047716499995326E-148" />
+      <entry key="S10" value="1.845202809578587E-74" />
+      <entry key="S30" value="2.6593255372446614E-25" />
+      <entry key="S60" value="5.550737386104185E-13" />
+      <entry key="M2" value="9.197096394579512E-7" />
+      <entry key="M5" value="0.005888192650372604" />
+      <entry key="M10" value="0.13975548790426473" />
+      <entry key="M15" value="0.4516435560082696" />
+      <entry key="M30" value="1.6244479678280461" />
+      <entry key="H1" value="3.377142217267385" />
+      <entry key="H2" value="8.712905063283655" />
+      <entry key="H4" value="30.666508872659925" />
+      <entry key="D1" value="123.39218962659865" />
+      <entry key="W1" value="159.0755565488461" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.043888402884951466" />
-      <entry key="MS500" value="0.7446348224063287" />
-      <entry key="S2" value="1.8559011191311507" />
-      <entry key="S5" value="2.4345778600824404" />
-      <entry key="S10" value="2.6943937968354805" />
-      <entry key="S30" value="2.892467018818746" />
-      <entry key="S60" value="2.945526148567941" />
-      <entry key="M2" value="2.978982892885142" />
-      <entry key="M5" value="3.2513350423093583" />
-      <entry key="M10" value="5.488418488292946" />
-      <entry key="M15" value="10.114100574914609" />
-      <entry key="M30" value="28.936850571726346" />
-      <entry key="H1" value="60.29300473279371" />
-      <entry key="H2" value="115.51300553417227" />
-      <entry key="H4" value="259.55247657888464" />
-      <entry key="D1" value="798.6318497688762" />
-      <entry key="W1" value="1000.890190218711" />
+      <entry key="MS100" value="0.010166733245640104" />
+      <entry key="MS500" value="0.3996394181006076" />
+      <entry key="S2" value="1.058014809781436" />
+      <entry key="S5" value="2.0400310841072677" />
+      <entry key="S10" value="2.7929577042821108" />
+      <entry key="S30" value="3.5346441808757496" />
+      <entry key="S60" value="3.9118226179603424" />
+      <entry key="M2" value="5.12147816683307" />
+      <entry key="M5" value="8.408066073283115" />
+      <entry key="M10" value="12.204824398294296" />
+      <entry key="M15" value="16.93623867144773" />
+      <entry key="M30" value="35.243512655771745" />
+      <entry key="H1" value="66.74407968437112" />
+      <entry key="H2" value="122.29899394858413" />
+      <entry key="H4" value="265.927547664397" />
+      <entry key="D1" value="807.2849047934255" />
+      <entry key="W1" value="1011.4702110994124" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -395,7 +400,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795579033383</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports">
+      <option name="closed" value="true" />
+      <created>1795928885198</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1795928885198</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TerminalProjectNonSharedOptionsProvider">
@@ -411,7 +424,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName="*.ps1" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(db): seed crop catalog from bundled JSON on first launch" />
     <MESSAGE value="added Android build environment script" />
     <MESSAGE value="feat(ui): add theme, NativeWind, shared components" />
     <MESSAGE value="feat(crops): add catalog and crop repositories, date helpers" />
@@ -436,6 +448,7 @@
     <MESSAGE value="Changed the Finish task Message dialog box UI" />
     <MESSAGE value="feat(dashboard): HOME screen with today's tasks and upcoming harvests" />
     <MESSAGE value="feat(crops): enhance CropSortFilterBar with compact mode and update HomeScreen layout" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(crops): enhance CropSortFilterBar with compact mode and update HomeScreen layout" />
+    <MESSAGE value="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports" />
   </component>
 </project>

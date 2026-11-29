@@ -67,6 +67,7 @@ export const sales = sqliteTable('sales', {
     unitsYield: real('units_yield').notNull(),
     pricePerUnit: real('price_per_unit').notNull(),
     saleDate: text('sale_date').notNull(),
+    unit: text('unit').notNull().default('units'),
 }, (t) => [index('idx_sales_date').on(t.saleDate)]);
 
 export const appMeta = sqliteTable('app_meta', {
