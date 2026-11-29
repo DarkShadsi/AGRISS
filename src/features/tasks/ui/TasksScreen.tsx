@@ -2,19 +2,12 @@ import { useCallback, useState } from 'react';
 import { Pressable, SectionList, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { like } from 'drizzle-orm';
-import { db } from '../../../core/database/client';
-import { tasks as tasksTable } from '../../../core/database/schema';
 import ScreenContainer from '../../../shared/components/ScreenContainer';
 import AppText from '../../../shared/components/AppText';
-import AppButton from '../../../shared/components/AppButton';
 import FabButton from '../../../shared/components/FabButton';
 import SegmentedControl from '../../../shared/components/SegmentedControl';
 import { OptionsPopup } from '../../../shared/components/Popup';
 import { COLORS } from '../../../shared/theme';
-import { addDays, todayString } from '../../../shared/utils/dates';
-import { CropService } from '../../crops/services/CropService';
-import { TaskRepository } from '../data/TaskRepository';
 import { TaskService, type TaskCategory, type TaskSection } from '../services/TaskService';
 import TaskCard from './TaskCard';
 import { useTaskActions } from './useTaskActions';
@@ -48,26 +41,6 @@ export default function TasksScreen() {
 
     const taskForm = useTaskForm({ onChanged: reload });
     const actions = useTaskActions({ onChanged: reload, onEdit: taskForm.openEdit });
-
-    // TEMPORARY test helpers (shown only while testing in Expo Go)
-    const addSamples = () => {
-        const today = todayString();
-        const block = CropService.getCrops()[0]?.block ?? null;
-        const make = (title: string, offset: number) =>
-            TaskRepository.insert({
-                title, category: 'custom', source: 'manual', cropId: null, stageId: null,
-                block, scheduledDate: addDays(today, offset), status: 'pending',
-            });
-        make('ZZ Weed', -2);
-        make('ZZ Spray', 0);
-        make('ZZ Water', 1);
-        make('ZZ Prune', 3);
-        reload();
-    };
-    const clearSamples = () => {
-        db.delete(tasksTable).where(like(tasksTable.title, 'ZZ%')).run();
-        reload();
-    };
 
     return (
         <ScreenContainer>
@@ -109,12 +82,6 @@ export default function TasksScreen() {
                             <AppText variant="label" tone="muted">
                                 {`Showing: ${FILTERS.find((f) => f.value === filter)?.label} tasks`}
                             </AppText>
-                        )}
-                        {__DEV__ && (
-                            <View className="flex-row gap-3">
-                                <View style={{ flex: 1 }}><AppButton title="TEMP add" variant="secondary" onPress={addSamples} /></View>
-                                <View style={{ flex: 1 }}><AppButton title="TEMP clear" variant="danger" onPress={clearSamples} /></View>
-                            </View>
                         )}
                     </>
                 )}
