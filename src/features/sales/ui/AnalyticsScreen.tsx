@@ -1,81 +1,169 @@
-import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import { eq } from 'drizzle-orm';
+import { useCallback, useEffect, useState } from 'react';
+import { FlatList, Pressable, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { db } from '../../../core/database/client';
+import { sales as salesTable } from '../../../core/database/schema';
 import ScreenContainer from '../../../shared/components/ScreenContainer';
 import AppText from '../../../shared/components/AppText';
 import AppButton from '../../../shared/components/AppButton';
-import { db } from '../../../core/database/client';
-import { crops, sales } from '../../../core/database/schema';
-import { CropService } from '../../crops/services/CropService';
-import { SaleService, type PeriodView, type SaleInput } from '../services/SaleService';
-import { formatMoney, formatNumber } from '../../../shared/utils/format';
+import FabButton from '../../../shared/components/FabButton';
+import SegmentedControl from '../../../shared/components/SegmentedControl';
+import { OptionsPopup } from '../../../shared/components/Popup';
+import { COLORS } from '../../../shared/theme';
 import { addDays, toDateString, todayString } from '../../../shared/utils/dates';
+import { formatMoney, formatNumber } from '../../../shared/utils/format';
+import { CropService } from '../../crops/services/CropService';
+import { SaleService, type PeriodView, type SaleView, type Scope } from '../services/SaleService';
+import SaleCard from './SaleCard';
+
+const EMPTY: PeriodView = {
+    title: '',
+    sales: [],
+    summary: { totalYield: 0, totalIncome: 0, unitLabel: '', count: 0, rangeLabel: '' },
+};
+
+function SummaryCard({ label, value, note }: { label: string; value: string; note: string }) {
+    return (
+        <View className="flex-1 bg-surface rounded-2xl border border-line p-3">
+            <AppText variant="label" tone="muted">{label}</AppText>
+            <AppText variant="heading" weight="bold" tone="primary" numberOfLines={1} adjustsFontSizeToFit>
+                {value}
+            </AppText>
+            <AppText variant="label" tone="muted">{note}</AppText>
+        </View>
+    );
+}
 
 export default function AnalyticsScreen() {
-    const [lines, setLines] = useState<string[]>([]);
+    const [scope, setScope] = useState<Scope>('overall');
+    const [anchor, setAnchor] = useState(todayString());
+    const [view, setView] = useState<PeriodView>(EMPTY);
+    const [menuFor, setMenuFor] = useState<SaleView | null>(null);
 
-    const runTest = () => {
+    const [tick, setTick] = useState(0);
+    const reload = useCallback(() => setTick((t) => t + 1), []);
+    useFocusEffect(
+        useCallback(() => {
+            setAnchor(todayString());
+            setTick((t) => t + 1);
+        }, [])
+    );
+    useEffect(() => {
+        setView(SaleService.getPeriodView(scope, anchor));
+    }, [scope, anchor, tick]);
+
+    const changeScope = (s: Scope) => {
+        setScope(s);
+        setAnchor(todayString());
+    };
+    const canForward = SaleService.canGoForward(scope, anchor);
+    const s = view.summary;
+    const yieldText = `${formatNumber(s.totalYield)}${s.unitLabel ? ` ${s.unitLabel}` : ''}`;
+
+    // TEMPORARY test helpers (dev only; removed in Part 7.3)
+    const addSamples = () => {
+        const list = CropService.getCrops();
+        if (list.length === 0) return;
+        const a = list[0];
+        const b = list[1] ?? list[0];
         const today = todayString();
         const now = new Date();
         const lastMonth = toDateString(new Date(now.getFullYear(), now.getMonth() - 1, 15));
-
-        const crop = CropService.addCrop({ name: 'ZZ Sale Crop', block: '98', quantity: '10', unit: 'kg', plantingDate: today });
-        if (!crop.ok) { setLines(['Crop failed: ' + JSON.stringify(crop.errors)]); return; }
-        const id = crop.crop.id;
-        const cleanup = () => {
-            db.delete(sales).where(eq(sales.cropId, id)).run();
-            db.delete(crops).where(eq(crops.id, id)).run();
-        };
-
-        const add = (u: string, p: string, d: string) =>
-            SaleService.addSale({ cropId: id, unitsYield: u, pricePerUnit: p, saleDate: d });
-        const a = add('10', '50', today);
-        const b = add('5', '40', today);
-        const c = add('4', '25', lastMonth);
-        if (!a.ok || !b.ok || !c.ok) { cleanup(); setLines(['Adding the test sales failed']); return; }
-
-        const bad = (input: Partial<SaleInput>) => {
-            const r = SaleService.addSale({ cropId: id, unitsYield: '1', pricePerUnit: '1', saleDate: today, ...input });
-            return r.ok ? 'none' : Object.keys(r.errors).join(', ');
-        };
-        const fmt = (v: PeriodView) =>
-            `${formatNumber(v.summary.totalYield)} ${v.summary.unitLabel}, ${formatMoney(v.summary.totalIncome)}, ${v.sales.length} sale${v.sales.length === 1 ? '' : 's'}`;
-        const overall = () => SaleService.getPeriodView('overall', today);
-
-        const out: string[] = [];
-        out.push(`Validation: empty -> ${bad({ cropId: null, unitsYield: '', pricePerUnit: '' })} | zero -> ${bad({ unitsYield: '0', pricePerUnit: '0' })} | future -> ${bad({ saleDate: addDays(today, 1) })}`);
-        out.push(`Overall: ${fmt(overall())} (${overall().summary.rangeLabel})`);
-        out.push(`Ledger order: ${overall().sales.map((s) => formatMoney(s.total)).join(', ')}`);
-        out.push(`Day (today): ${fmt(SaleService.getPeriodView('day', today))}`);
-        out.push(`Month (this): ${fmt(SaleService.getPeriodView('month', today))}`);
-        out.push(`Month (previous): ${fmt(SaleService.getPeriodView('month', SaleService.shift('month', today, -1)))}`);
-        out.push(`Forward allowed: today ${SaleService.canGoForward('day', today)}, this month ${SaleService.canGoForward('month', today)}, last month ${SaleService.canGoForward('month', SaleService.shift('month', today, -1))}`);
-
-        const up = SaleService.updateSale(a.sale.id, { cropId: id, unitsYield: '12', pricePerUnit: '50', saleDate: today });
-        const afterEdit = formatMoney(overall().summary.totalIncome);
-        if (up.ok) SaleService.undo(up.undo);
-        out.push(`Edit 10 -> 12 units: ${afterEdit}; after Undo: ${formatMoney(overall().summary.totalIncome)}`);
-
-        const del = SaleService.deleteSale(c.sale.id);
-        const afterDelete = formatMoney(overall().summary.totalIncome);
-        if (del) SaleService.undo(del);
-        out.push(`Delete last month's sale: ${afterDelete}; after Undo: ${formatMoney(overall().summary.totalIncome)}`);
-
-        CropService.updateCrop(id, { name: 'ZZ Sale Crop', block: '98', quantity: '10', unit: 'sack', plantingDate: today });
-        out.push(`Crop unit changed to sack; sales still show: ${overall().sales[0]?.unit}`);
-
-        cleanup();
-        setLines(out);
+        const add = (cropId: number, u: string, p: string, d: string) =>
+            SaleService.addSale({ cropId, unitsYield: u, pricePerUnit: p, saleDate: d });
+        add(a.id, '10', '50', today);
+        add(a.id, '12.5', '45.50', addDays(today, -1));
+        add(b.id, '5', '40', today);
+        add(a.id, '4', '25', lastMonth);
+        reload();
+    };
+    const clearSamples = () => {
+        db.delete(salesTable).run();
+        reload();
     };
 
     return (
         <ScreenContainer>
-            <ScrollView contentContainerStyle={{ padding: 20, gap: 12 }}>
-                <AppButton title="Run sales rules test" onPress={runTest} />
-                {lines.map((l) => (
-                    <AppText key={l}>{l}</AppText>
-                ))}
-            </ScrollView>
+            <View className="px-4 pt-3 gap-3">
+                <View className="flex-row items-center gap-3">
+                    <AppText variant="heading" weight="bold" tone="primary">Analytics</AppText>
+                    <View style={{ flex: 1 }}>
+                        <SegmentedControl
+                            compact
+                            value={scope}
+                            onChange={changeScope}
+                            options={[
+                                { value: 'day', label: 'Day' },
+                                { value: 'month', label: 'Month' },
+                                { value: 'overall', label: 'Overall' },
+                            ]}
+                        />
+                    </View>
+                </View>
+
+                {scope !== 'overall' && (
+                    <View className="flex-row items-center justify-between">
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel={scope === 'day' ? 'Previous day' : 'Previous month'}
+                            onPress={() => setAnchor(SaleService.shift(scope, anchor, -1))}
+                            className="w-12 h-12 items-center justify-center"
+                        >
+                            <Ionicons name="chevron-back" size={30} color={COLORS.primary} />
+                        </Pressable>
+                        <AppText variant="subheading" weight="semibold" tone="primary">{view.title}</AppText>
+                        <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel={scope === 'day' ? 'Next day' : 'Next month'}
+                            disabled={!canForward}
+                            onPress={() => setAnchor(SaleService.shift(scope, anchor, 1))}
+                            className="w-12 h-12 items-center justify-center"
+                            style={{ opacity: canForward ? 1 : 0.3 }}
+                        >
+                            <Ionicons name="chevron-forward" size={30} color={COLORS.primary} />
+                        </Pressable>
+                    </View>
+                )}
+
+                <View className="flex-row gap-3">
+                    <SummaryCard label="Total Yield" value={yieldText} note={s.rangeLabel} />
+                    <SummaryCard label="Total Income" value={formatMoney(s.totalIncome)} note={s.rangeLabel} />
+                </View>
+
+                {__DEV__ && (
+                    <View className="flex-row gap-3">
+                        <View style={{ flex: 1 }}><AppButton title="TEMP add" variant="secondary" onPress={addSamples} /></View>
+                        <View style={{ flex: 1 }}><AppButton title="TEMP clear" variant="danger" onPress={clearSamples} /></View>
+                    </View>
+                )}
+
+                <AppText variant="subheading" weight="bold" tone="primary">Sales Ledger</AppText>
+            </View>
+
+            <FlatList
+                data={view.sales}
+                keyExtractor={(x) => String(x.id)}
+                contentContainerStyle={{ padding: 16, paddingBottom: 120, gap: 12 }}
+                renderItem={({ item }) => <SaleCard sale={item} onMenu={() => setMenuFor(item)} />}
+                ListEmptyComponent={
+                    <AppText tone="muted" style={{ textAlign: 'center', marginTop: 24 }}>
+                        {scope === 'overall' ? 'No sales yet. Tap + to log your first sale.' : 'No sales in this period.'}
+                    </AppText>
+                }
+            />
+
+            <FabButton label="Add sale" onPress={() => { /* Part 7.3 */ }} />
+
+            <OptionsPopup
+                visible={!!menuFor}
+                title={menuFor ? `${menuFor.cropName} sale` : undefined}
+                onClose={() => setMenuFor(null)}
+                options={[
+                    { label: 'Edit', onPress: () => setMenuFor(null) },                       // Part 7.3
+                    { label: 'Delete', variant: 'danger', onPress: () => setMenuFor(null) },  // Part 7.3
+                ]}
+            />
         </ScreenContainer>
     );
 }

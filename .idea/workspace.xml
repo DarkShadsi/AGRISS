@@ -4,14 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports">
-      <change afterPath="$PROJECT_DIR$/src/features/sales/data/SaleRepository.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/features/sales/services/SaleService.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/shared/utils/format.ts" afterDir="false" />
+    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(sales): sale rules, periods, summary, and unit per sale">
+      <change afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleCard.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/drizzle/meta/_journal.json" beforeDir="false" afterPath="$PROJECT_DIR$/drizzle/meta/_journal.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/drizzle/migrations.js" beforeDir="false" afterPath="$PROJECT_DIR$/drizzle/migrations.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/core/database/schema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/database/schema.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -166,6 +161,30 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="AGRISS" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
     </configuration>
   </component>
   <component name="SharedIndexes">
@@ -408,7 +427,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795928885198</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="feat(sales): sale rules, periods, summary, and unit per sale">
+      <option name="closed" value="true" />
+      <created>1795929354241</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1795929354241</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TerminalProjectNonSharedOptionsProvider">
@@ -424,7 +451,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName="*.ps1" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="added Android build environment script" />
     <MESSAGE value="feat(ui): add theme, NativeWind, shared components" />
     <MESSAGE value="feat(crops): add catalog and crop repositories, date helpers" />
     <MESSAGE value="feat(crops): allow crops outside the catalog (custom_name)" />
@@ -449,6 +475,7 @@
     <MESSAGE value="feat(dashboard): HOME screen with today's tasks and upcoming harvests" />
     <MESSAGE value="feat(crops): enhance CropSortFilterBar with compact mode and update HomeScreen layout" />
     <MESSAGE value="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports" />
+    <MESSAGE value="feat(sales): sale rules, periods, summary, and unit per sale" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(sales): sale rules, periods, summary, and unit per sale" />
   </component>
 </project>
