@@ -16,7 +16,7 @@ type Props = {
     maxDate?: string;
 };
 
-export default function DateField({ label, value, onChange, error, minDate, maxDate }: Props) {
+export default function DateField({ label, value, onValueChange, error, minDate, maxDate }: Props) {
     const open = () => {
         DateTimePickerAndroid.open({
             value: parseDate(value),

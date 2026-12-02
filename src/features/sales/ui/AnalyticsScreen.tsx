@@ -2,20 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { db } from '../../../core/database/client';
-import { sales as salesTable } from '../../../core/database/schema';
 import ScreenContainer from '../../../shared/components/ScreenContainer';
 import AppText from '../../../shared/components/AppText';
-import AppButton from '../../../shared/components/AppButton';
 import FabButton from '../../../shared/components/FabButton';
 import SegmentedControl from '../../../shared/components/SegmentedControl';
-import { OptionsPopup } from '../../../shared/components/Popup';
 import { COLORS } from '../../../shared/theme';
-import { addDays, toDateString, todayString } from '../../../shared/utils/dates';
+import { todayString } from '../../../shared/utils/dates';
 import { formatMoney, formatNumber } from '../../../shared/utils/format';
-import { CropService } from '../../crops/services/CropService';
-import { SaleService, type PeriodView, type SaleView, type Scope } from '../services/SaleService';
+import { SaleService, type PeriodView, type Scope } from '../services/SaleService';
 import SaleCard from './SaleCard';
+import { useSaleActions } from './useSaleActions';
 
 const EMPTY: PeriodView = {
     title: '',
@@ -39,7 +35,6 @@ export default function AnalyticsScreen() {
     const [scope, setScope] = useState<Scope>('overall');
     const [anchor, setAnchor] = useState(todayString());
     const [view, setView] = useState<PeriodView>(EMPTY);
-    const [menuFor, setMenuFor] = useState<SaleView | null>(null);
 
     const [tick, setTick] = useState(0);
     const reload = useCallback(() => setTick((t) => t + 1), []);
@@ -53,6 +48,8 @@ export default function AnalyticsScreen() {
         setView(SaleService.getPeriodView(scope, anchor));
     }, [scope, anchor, tick]);
 
+    const saleActions = useSaleActions({ onChanged: reload });
+
     const changeScope = (s: Scope) => {
         setScope(s);
         setAnchor(todayString());
@@ -60,28 +57,6 @@ export default function AnalyticsScreen() {
     const canForward = SaleService.canGoForward(scope, anchor);
     const s = view.summary;
     const yieldText = `${formatNumber(s.totalYield)}${s.unitLabel ? ` ${s.unitLabel}` : ''}`;
-
-    // TEMPORARY test helpers (dev only; removed in Part 7.3)
-    const addSamples = () => {
-        const list = CropService.getCrops();
-        if (list.length === 0) return;
-        const a = list[0];
-        const b = list[1] ?? list[0];
-        const today = todayString();
-        const now = new Date();
-        const lastMonth = toDateString(new Date(now.getFullYear(), now.getMonth() - 1, 15));
-        const add = (cropId: number, u: string, p: string, d: string) =>
-            SaleService.addSale({ cropId, unitsYield: u, pricePerUnit: p, saleDate: d });
-        add(a.id, '10', '50', today);
-        add(a.id, '12.5', '45.50', addDays(today, -1));
-        add(b.id, '5', '40', today);
-        add(a.id, '4', '25', lastMonth);
-        reload();
-    };
-    const clearSamples = () => {
-        db.delete(salesTable).run();
-        reload();
-    };
 
     return (
         <ScreenContainer>
@@ -131,13 +106,6 @@ export default function AnalyticsScreen() {
                     <SummaryCard label="Total Income" value={formatMoney(s.totalIncome)} note={s.rangeLabel} />
                 </View>
 
-                {__DEV__ && (
-                    <View className="flex-row gap-3">
-                        <View style={{ flex: 1 }}><AppButton title="TEMP add" variant="secondary" onPress={addSamples} /></View>
-                        <View style={{ flex: 1 }}><AppButton title="TEMP clear" variant="danger" onPress={clearSamples} /></View>
-                    </View>
-                )}
-
                 <AppText variant="subheading" weight="bold" tone="primary">Sales Ledger</AppText>
             </View>
 
@@ -145,7 +113,7 @@ export default function AnalyticsScreen() {
                 data={view.sales}
                 keyExtractor={(x) => String(x.id)}
                 contentContainerStyle={{ padding: 16, paddingBottom: 120, gap: 12 }}
-                renderItem={({ item }) => <SaleCard sale={item} onMenu={() => setMenuFor(item)} />}
+                renderItem={({ item }) => <SaleCard sale={item} onMenu={() => saleActions.openMenu(item)} />}
                 ListEmptyComponent={
                     <AppText tone="muted" style={{ textAlign: 'center', marginTop: 24 }}>
                         {scope === 'overall' ? 'No sales yet. Tap + to log your first sale.' : 'No sales in this period.'}
@@ -153,17 +121,8 @@ export default function AnalyticsScreen() {
                 }
             />
 
-            <FabButton label="Add sale" onPress={() => { /* Part 7.3 */ }} />
-
-            <OptionsPopup
-                visible={!!menuFor}
-                title={menuFor ? `${menuFor.cropName} sale` : undefined}
-                onClose={() => setMenuFor(null)}
-                options={[
-                    { label: 'Edit', onPress: () => setMenuFor(null) },                       // Part 7.3
-                    { label: 'Delete', variant: 'danger', onPress: () => setMenuFor(null) },  // Part 7.3
-                ]}
-            />
+            <FabButton label="Add sale" onPress={saleActions.openAdd} />
+            {saleActions.dialogs}
         </ScreenContainer>
     );
 }
