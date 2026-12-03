@@ -4,12 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(sales): analytics screen">
-      <change afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleFormPopup.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/features/sales/ui/useSaleActions.tsx" afterDir="false" />
+    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(sales): add, edit, delete sales with undo">
+      <change afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleInfoPopup.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/AnalyticsScreen.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/components/DateField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/components/DateField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/SaleCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleCard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/useSaleActions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/useSaleActions.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,61 +37,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000079716" />
-      <entry key="S10" value="1.0000061193788727" />
-      <entry key="S30" value="1.0531393482024685" />
-      <entry key="S60" value="1.5316868013540195" />
-      <entry key="M2" value="3.0142832497898406" />
-      <entry key="M5" value="7.028152281282567" />
-      <entry key="M10" value="11.462828038531931" />
-      <entry key="M15" value="16.079585507800658" />
-      <entry key="M30" value="33.15145813175959" />
-      <entry key="H1" value="63.030266966934434" />
-      <entry key="H2" value="113.48698845123118" />
-      <entry key="H4" value="235.08772289158767" />
-      <entry key="D1" value="684.8389849516975" />
-      <entry key="W1" value="854.2069697999976" />
+      <entry key="MS100" value="1.5907529492231356" />
+      <entry key="MS500" value="3.9417736701767074" />
+      <entry key="S2" value="10.777230811292572" />
+      <entry key="S5" value="17.34182728575874" />
+      <entry key="S10" value="21.043731058119352" />
+      <entry key="S30" value="24.181979174558908" />
+      <entry key="S60" value="25.068665838909073" />
+      <entry key="M2" value="25.573992891322995" />
+      <entry key="M5" value="27.1250986458093" />
+      <entry key="M10" value="30.86338154380084" />
+      <entry key="M15" value="35.1336490629888" />
+      <entry key="M30" value="51.040451384542195" />
+      <entry key="H1" value="80.79848005026952" />
+      <entry key="H2" value="131.8244805544909" />
+      <entry key="H4" value="253.01716860731764" />
+      <entry key="D1" value="706.8646390909043" />
+      <entry key="W1" value="879.4970484218762" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="8.558127555847277E-160" />
-      <entry key="S10" value="2.925428511500584E-80" />
-      <entry key="S30" value="3.1008919357149383E-27" />
-      <entry key="S60" value="5.993882767165151E-14" />
-      <entry key="M2" value="3.0222439732785853E-7" />
-      <entry key="M5" value="0.0037727108720239607" />
-      <entry key="M10" value="0.1118676788838605" />
-      <entry key="M15" value="0.38936148451781294" />
-      <entry key="M30" value="1.5082883987595141" />
-      <entry key="H1" value="3.254158053267558" />
-      <entry key="H2" value="8.552786446287397" />
-      <entry key="H4" value="30.383420286140055" />
-      <entry key="D1" value="123.20161234489413" />
-      <entry key="W1" value="159.04043476891536" />
+      <entry key="S5" value="1.8243762094349966E-203" />
+      <entry key="S10" value="4.271272821628805E-102" />
+      <entry key="S30" value="1.6328360206636263E-34" />
+      <entry key="S60" value="1.3754227861051777E-17" />
+      <entry key="M2" value="4.578186763811894E-9" />
+      <entry key="M5" value="7.05990923588964E-4" />
+      <entry key="M10" value="0.04839242928920904" />
+      <entry key="M15" value="0.22270750563385566" />
+      <entry key="M30" value="1.1407101948106515" />
+      <entry key="H1" value="2.8299848384424346" />
+      <entry key="H2" value="7.975912141974718" />
+      <entry key="H4" value="29.34087273842623" />
+      <entry key="D1" value="122.48675220075596" />
+      <entry key="W1" value="158.90827577509464" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.9969534266515423E-7" />
-      <entry key="MS500" value="0.04958336519944642" />
-      <entry key="S2" value="0.4718826391717227" />
-      <entry key="S5" value="0.7405145563218253" />
-      <entry key="S10" value="0.8605375679594863" />
-      <entry key="S30" value="1.0040403973326335" />
-      <entry key="S60" value="1.5056725882956135" />
-      <entry key="M2" value="2.9991306367448316" />
-      <entry key="M5" value="7.022986635769715" />
-      <entry key="M10" value="11.56733906491935" />
-      <entry key="M15" value="16.461146923410936" />
-      <entry key="M30" value="34.65100991868688" />
-      <entry key="H1" value="66.27665094091229" />
-      <entry key="H2" value="122.03289765528993" />
-      <entry key="H4" value="265.46338256780615" />
-      <entry key="D1" value="808.036504180721" />
-      <entry key="W1" value="1013.2466685779623" />
+      <entry key="MS100" value="1.4427903769714145" />
+      <entry key="MS500" value="3.8693898157805937" />
+      <entry key="S2" value="10.727878471865344" />
+      <entry key="S5" value="17.309699988552154" />
+      <entry key="S10" value="21.024143135939376" />
+      <entry key="S30" value="24.17444997894394" />
+      <entry key="S60" value="25.064753795128325" />
+      <entry key="M2" value="25.57177358144925" />
+      <entry key="M5" value="27.123327086707352" />
+      <entry key="M10" value="30.908187617307846" />
+      <entry key="M15" value="35.35162542463113" />
+      <entry key="M30" value="52.17441913379586" />
+      <entry key="H1" value="83.6216366061732" />
+      <entry key="H2" value="139.79394553494024" />
+      <entry key="H4" value="282.3505301331368" />
+      <entry key="D1" value="829.3473191096858" />
+      <entry key="W1" value="1038.4045884153406" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -103,13 +102,12 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="ensembleEnabled" value="false" />
-        <option name="ensembleTierId" value="balance" />
+        <option name="fusionEnabled" value="true" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="auto" />
+            <option name="modelValue" value="fusion" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -163,6 +161,35 @@
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="AGRISS" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <module name="AGRISS" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
     </configuration>
   </component>
   <component name="SharedIndexes">
@@ -421,7 +448,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796090705189</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="feat(sales): add, edit, delete sales with undo">
+      <option name="closed" value="true" />
+      <created>1796174645982</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1796174645982</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TerminalProjectNonSharedOptionsProvider">
@@ -437,7 +472,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName="*.ps1" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(crops): add catalog and crop repositories, date helpers" />
     <MESSAGE value="feat(crops): allow crops outside the catalog (custom_name)" />
     <MESSAGE value="feat(tasks): automatic task generation with horizons and overdue cleanup" />
     <MESSAGE value="feat(crops): add CropService and daily task maintenance" />
@@ -462,6 +496,7 @@
     <MESSAGE value="refactor(HomeScreen, TasksScreen): remove temporary test helpers and clean up imports" />
     <MESSAGE value="feat(sales): sale rules, periods, summary, and unit per sale" />
     <MESSAGE value="feat(sales): analytics screen" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(sales): analytics screen" />
+    <MESSAGE value="feat(sales): add, edit, delete sales with undo" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(sales): add, edit, delete sales with undo" />
   </component>
 </project>

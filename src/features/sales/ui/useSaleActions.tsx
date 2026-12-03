@@ -3,6 +3,7 @@ import { MessagePopup, OptionsPopup } from '../../../shared/components/Popup';
 import { ConfirmPopup, UndoPopup } from '../../../shared/components/Dialogs';
 import { SaleService, type SaleUndo, type SaleView } from '../services/SaleService';
 import SaleFormPopup from './SaleFormPopup';
+import SaleInfoPopup from './SaleInfoPopup';
 
 export function useSaleActions({ onChanged }: { onChanged: () => void }) {
     const [form, setForm] = useState<{ open: boolean; mode: 'add' | 'edit'; sale: SaleView | null }>({
@@ -14,6 +15,7 @@ export function useSaleActions({ onChanged }: { onChanged: () => void }) {
     const [deleteFor, setDeleteFor] = useState<SaleView | null>(null);
     const [undo, setUndo] = useState<{ message: string; action: SaleUndo } | null>(null);
     const [notice, setNotice] = useState<string | null>(null);
+    const [infoFor, setInfoFor] = useState<SaleView | null>(null);
 
     const onSaved = (message: string, action?: SaleUndo) => {
         onChanged();
@@ -72,12 +74,14 @@ export function useSaleActions({ onChanged }: { onChanged: () => void }) {
                 onCancel={() => setDeleteFor(null)}
             />
             <UndoPopup visible={!!undo} message={undo?.message ?? ''} onUndo={doUndo} onOkay={() => setUndo(null)} />
+            <SaleInfoPopup sale={infoFor} onClose={() => setInfoFor(null)} />
         </>
     );
 
     return {
         openAdd: () => setForm({ open: true, mode: 'add', sale: null }),
         openMenu: (sale: SaleView) => setMenuFor(sale),
+        openInfo: (sale: SaleView) => setInfoFor(sale),
         dialogs,
     };
 }

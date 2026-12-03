@@ -113,7 +113,13 @@ export default function AnalyticsScreen() {
                 data={view.sales}
                 keyExtractor={(x) => String(x.id)}
                 contentContainerStyle={{ padding: 16, paddingBottom: 120, gap: 12 }}
-                renderItem={({ item }) => <SaleCard sale={item} onMenu={() => saleActions.openMenu(item)} />}
+                renderItem={({ item }) => (
+                    <SaleCard
+                        sale={item}
+                        onPress={() => saleActions.openInfo(item)}
+                        onMenu={() => saleActions.openMenu(item)}
+                    />
+                )}
                 ListEmptyComponent={
                     <AppText tone="muted" style={{ textAlign: 'center', marginTop: 24 }}>
                         {scope === 'overall' ? 'No sales yet. Tap + to log your first sale.' : 'No sales in this period.'}
