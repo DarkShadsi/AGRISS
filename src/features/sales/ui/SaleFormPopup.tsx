@@ -113,7 +113,7 @@ export default function SaleFormPopup({ visible, mode, sale, onClose, onSaved }:
                         keyboardType="decimal-pad"
                         error={errors.pricePerUnit}
                     />
-                    <DateField label="Date" value={date} onChange={setDate} error={errors.saleDate} maxDate={todayString()} />
+                    <DateField label="Date" value={date} onValueChange={setDate} error={errors.saleDate} maxDate={todayString()} />
 
                     <View className="bg-primary-soft rounded-2xl p-3">
                         <AppText weight="bold" tone="primary">{`Total: ${formatMoney(total)}`}</AppText>

@@ -4,11 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(sales): add, edit, delete sales with undo">
-      <change afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleInfoPopup.tsx" afterDir="false" />
+    <list default="true" id="931c5184-3103-41e3-ac37-fca39a01539c" name="Changes" comment="feat(sales): compact ledger cards with details popup">
+      <change afterPath="$PROJECT_DIR$/assets/images/adaptive-foreground.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/images/adaptive-monochrome.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/images/green-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/images/green-splash-icon.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/SaleCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/useSaleActions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/useSaleActions.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/crops/ui/CropFormPopup.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/crops/ui/CropFormPopup.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/sales/ui/SaleFormPopup.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/sales/ui/SaleFormPopup.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/features/tasks/ui/TaskFormPopup.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/features/tasks/ui/TaskFormPopup.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/components/DateField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/components/DateField.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,61 +43,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5907529492231356" />
-      <entry key="MS500" value="3.9417736701767074" />
-      <entry key="S2" value="10.777230811292572" />
-      <entry key="S5" value="17.34182728575874" />
-      <entry key="S10" value="21.043731058119352" />
-      <entry key="S30" value="24.181979174558908" />
-      <entry key="S60" value="25.068665838909073" />
-      <entry key="M2" value="25.573992891322995" />
-      <entry key="M5" value="27.1250986458093" />
-      <entry key="M10" value="30.86338154380084" />
-      <entry key="M15" value="35.1336490629888" />
-      <entry key="M30" value="51.040451384542195" />
-      <entry key="H1" value="80.79848005026952" />
-      <entry key="H2" value="131.8244805544909" />
-      <entry key="H4" value="253.01716860731764" />
-      <entry key="D1" value="706.8646390909043" />
-      <entry key="W1" value="879.4970484218762" />
+      <entry key="MS100" value="1.0371830836951257" />
+      <entry key="MS500" value="3.02573005844973" />
+      <entry key="S2" value="9.349376660233586" />
+      <entry key="S5" value="23.626365904547605" />
+      <entry key="S10" value="45.33715449794668" />
+      <entry key="S30" value="86.5573368086896" />
+      <entry key="S60" value="106.9419422970097" />
+      <entry key="M2" value="122.94434554933397" />
+      <entry key="M5" value="138.53198949514203" />
+      <entry key="M10" value="165.09976552280912" />
+      <entry key="M15" value="213.7030866948223" />
+      <entry key="M30" value="376.8670083415885" />
+      <entry key="H1" value="588.9899909588295" />
+      <entry key="H2" value="789.9202374207651" />
+      <entry key="H4" value="1002.1720464683776" />
+      <entry key="D1" value="1579.0424775130145" />
+      <entry key="W1" value="1795.6609957230553" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.8243762094349966E-203" />
-      <entry key="S10" value="4.271272821628805E-102" />
-      <entry key="S30" value="1.6328360206636263E-34" />
-      <entry key="S60" value="1.3754227861051777E-17" />
-      <entry key="M2" value="4.578186763811894E-9" />
-      <entry key="M5" value="7.05990923588964E-4" />
-      <entry key="M10" value="0.04839242928920904" />
-      <entry key="M15" value="0.22270750563385566" />
-      <entry key="M30" value="1.1407101948106515" />
-      <entry key="H1" value="2.8299848384424346" />
-      <entry key="H2" value="7.975912141974718" />
-      <entry key="H4" value="29.34087273842623" />
-      <entry key="D1" value="122.48675220075596" />
-      <entry key="W1" value="158.90827577509464" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.997144674178209E-279" />
+      <entry key="S30" value="1.2673404906961663E-93" />
+      <entry key="S60" value="3.831877209578844E-47" />
+      <entry key="M2" value="7.641545263835175E-24" />
+      <entry key="M5" value="8.665511271311219E-10" />
+      <entry key="M10" value="5.361359891476734E-5" />
+      <entry key="M15" value="0.002384514009636843" />
+      <entry key="M30" value="0.11803419304352272" />
+      <entry key="H1" value="0.9103331646830924" />
+      <entry key="H2" value="4.5236447271599864" />
+      <entry key="H4" value="22.096683326754373" />
+      <entry key="D1" value="116.83280310147421" />
+      <entry key="W1" value="157.8390539886448" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4427903769714145" />
-      <entry key="MS500" value="3.8693898157805937" />
-      <entry key="S2" value="10.727878471865344" />
-      <entry key="S5" value="17.309699988552154" />
-      <entry key="S10" value="21.024143135939376" />
-      <entry key="S30" value="24.17444997894394" />
-      <entry key="S60" value="25.064753795128325" />
-      <entry key="M2" value="25.57177358144925" />
-      <entry key="M5" value="27.123327086707352" />
-      <entry key="M10" value="30.908187617307846" />
-      <entry key="M15" value="35.35162542463113" />
-      <entry key="M30" value="52.17441913379586" />
-      <entry key="H1" value="83.6216366061732" />
-      <entry key="H2" value="139.79394553494024" />
-      <entry key="H4" value="282.3505301331368" />
-      <entry key="D1" value="829.3473191096858" />
-      <entry key="W1" value="1038.4045884153406" />
+      <entry key="MS100" value="0.9611866318066877" />
+      <entry key="MS500" value="2.9787050920348466" />
+      <entry key="S2" value="9.314355353742142" />
+      <entry key="S5" value="23.592682432058833" />
+      <entry key="S10" value="45.304505954906865" />
+      <entry key="S30" value="86.53603219611814" />
+      <entry key="S60" value="106.92861529503683" />
+      <entry key="M2" value="122.93656818379914" />
+      <entry key="M5" value="138.52841800772043" />
+      <entry key="M10" value="165.09763331619035" />
+      <entry key="M15" value="213.7034934639656" />
+      <entry key="M30" value="376.982584393878" />
+      <entry key="H1" value="589.8967406913918" />
+      <entry key="H2" value="794.4393220844215" />
+      <entry key="H4" value="1024.2625529795437" />
+      <entry key="D1" value="1695.8712985053783" />
+      <entry key="W1" value="1953.4993045953277" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -103,6 +109,7 @@
     <option name="panelTemplate">
       <template>
         <option name="fusionEnabled" value="true" />
+        <option name="fusionTierId" value="balance" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
@@ -120,33 +127,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Admin/Documents/Repos/AGRISS/docs/diagrams&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.IDE.editor.colors.com.intellij.openapi.options.colors.pages.ANSIColoredConsoleColorsPage&quot;,
-    &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Admin\\AppData\\Roaming\\JetBrains\\IntelliJIdea2026.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Admin/Documents/Repos/AGRISS/assets/images",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "SDKs",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "reference.settingsdialog.IDE.editor.colors.com.intellij.openapi.options.colors.pages.ANSIColoredConsoleColorsPage",
+    "studio.ml.bot.history.legacyLocationsMigrated": "true",
+    "ts.external.directory.path": "C:\\Users\\Admin\\AppData\\Roaming\\JetBrains\\IntelliJIdea2026.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Admin\Documents\Repos\AGRISS\assets\images" />
       <recent name="C:\Users\Admin\Documents\Repos\AGRISS\docs\diagrams" />
       <recent name="C:\Users\Admin\Documents\Repos\AGRISS" />
     </key>
@@ -190,6 +198,12 @@
       <option name="REDIRECT_INPUT" value="false" />
       <option name="INPUT_FILE" value="" />
       <method v="2" />
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="AGRISS" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
     </configuration>
   </component>
   <component name="SharedIndexes">
@@ -456,7 +470,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796174645982</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="feat(sales): compact ledger cards with details popup">
+      <option name="closed" value="true" />
+      <created>1796275038557</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1796275038558</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TerminalProjectNonSharedOptionsProvider">
@@ -472,7 +494,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName="*.ps1" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat(crops): allow crops outside the catalog (custom_name)" />
     <MESSAGE value="feat(tasks): automatic task generation with horizons and overdue cleanup" />
     <MESSAGE value="feat(crops): add CropService and daily task maintenance" />
     <MESSAGE value="feat(crops): My Crops list with options and info popups" />
@@ -497,6 +518,7 @@
     <MESSAGE value="feat(sales): sale rules, periods, summary, and unit per sale" />
     <MESSAGE value="feat(sales): analytics screen" />
     <MESSAGE value="feat(sales): add, edit, delete sales with undo" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(sales): add, edit, delete sales with undo" />
+    <MESSAGE value="feat(sales): compact ledger cards with details popup" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(sales): compact ledger cards with details popup" />
   </component>
 </project>

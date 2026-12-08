@@ -106,7 +106,7 @@ export default function TaskFormPopup({ visible, mode, task, onClose, onSaved }:
                     <DateField
                         label="Scheduled date"
                         value={date}
-                        onChange={setDate}
+                        onValueChange={setDate}
                         error={errors.scheduledDate}
                         minDate={todayString()}
                     />
